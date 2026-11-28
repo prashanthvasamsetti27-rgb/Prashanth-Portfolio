@@ -780,3 +780,97 @@ a {
     transform: none;
   }
 }
+
+/* ===== PORTFOLIO DISPLAY FIX ===== */
+
+html {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  width: 100%;
+  min-width: 320px;
+  margin: 0;
+  background: #090b16 !important;
+  color: #f5f5ff !important;
+  overflow-x: hidden;
+}
+
+body * {
+  box-sizing: border-box;
+}
+
+main {
+  width: 100%;
+  overflow: hidden;
+}
+
+.container {
+  width: min(1120px, calc(100% - 48px));
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+}
+
+.hero-copy,
+.hero-visual,
+.about-grid > *,
+.projects-grid > * {
+  min-width: 0;
+}
+
+h1, h2, h3, h4, p, li, strong {
+  color: inherit;
+}
+
+.hero-description,
+.about-copy p:not(.eyebrow),
+.project-details > p:not(.project-category),
+.section-intro,
+.contact-panel > p:not(.eyebrow) {
+  color: #a5a8c0;
+}
+
+@media (max-width: 850px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 65px;
+  }
+
+  .hero-visual {
+    min-height: 420px;
+  }
+}
+
+@media (max-width: 650px) {
+  .container {
+    width: calc(100% - 36px);
+  }
+
+  .hero h1 {
+    letter-spacing: -2px;
+    overflow-wrap: anywhere;
+  }
+
+  .hero h2 {
+    font-size: 1.1rem;
+  }
+
+  .about-copy {
+    padding: 24px;
+  }
+
+  .contact-panel {
+    padding: 25px;
+  }
+
+  .orbit-one,
+  .orbit-two {
+    max-width: 100%;
+  }
+}
