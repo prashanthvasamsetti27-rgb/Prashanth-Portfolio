@@ -3,19 +3,32 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
 
-menuToggle?.addEventListener("click", () => {
-  const isOpen = navLinks.classList.toggle("open");
-  menuToggle.textContent = isOpen ? "✕" : "☰";
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-});
+if (menuToggle && navLinks) {
+  menuToggle.setAttribute("aria-expanded", "false");
 
-document.querySelectorAll(".nav-links a").forEach(link => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-    menuToggle.textContent = "☰";
-    menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
+
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
   });
-});
+
+  navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuToggle.textContent = "☰";
+      menuToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      navLinks.classList.remove("open");
+      menuToggle.textContent = "☰";
+      menuToggle.setAttribute("aria-expanded", "false");
+    }
+  });
+}
 
 // TYPEWRITER EFFECT
 const typeTarget = document.querySelector(".typewriter");
@@ -27,7 +40,11 @@ const phrases = [
   "ideas into real projects"
 ];
 
-if (typeTarget && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+const reduceMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
+
+if (typeTarget && !reduceMotion) {
   let phraseIndex = 0;
   let letterIndex = phrases[0].length;
   let deleting = true;
@@ -37,7 +54,7 @@ if (typeTarget && !window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
     if (deleting) {
       letterIndex--;
-      typeTarget.textContent = phrase.slice(0, Math.max(0, letterIndex));
+      typeTarget.textContent = phrase.slice(0, letterIndex);
 
       if (letterIndex <= 0) {
         deleting = false;
@@ -49,6 +66,7 @@ if (typeTarget && !window.matchMedia("(prefers-reduced-motion: reduce)").matches
       setTimeout(typeLoop, 35);
     } else {
       const nextPhrase = phrases[phraseIndex];
+
       letterIndex++;
       typeTarget.textContent = nextPhrase.slice(0, letterIndex);
 
@@ -62,13 +80,13 @@ if (typeTarget && !window.matchMedia("(prefers-reduced-motion: reduce)").matches
     }
   }
 
-  setTimeout(typeLoop, 1800);
+  setTimeout(typeLoop, 1500);
 }
 
 // SCROLL REVEAL ANIMATION
 const revealItems = document.querySelectorAll(".reveal");
 
-if ("IntersectionObserver" in window) {
+if ("IntersectionObserver" in window && !reduceMotion) {
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -76,7 +94,9 @@ if ("IntersectionObserver" in window) {
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12 });
+  }, {
+    threshold: 0.1
+  });
 
   revealItems.forEach(item => revealObserver.observe(item));
 } else {
@@ -86,16 +106,18 @@ if ("IntersectionObserver" in window) {
 // BACK TO TOP
 const backToTop = document.querySelector(".back-to-top");
 
-window.addEventListener("scroll", () => {
-  backToTop?.classList.toggle("visible", window.scrollY > 500);
-}, { passive: true });
+if (backToTop) {
+  window.addEventListener("scroll", () => {
+    backToTop.classList.toggle("visible", window.scrollY > 500);
+  }, { passive: true });
 
-backToTop?.addEventListener("click", () => {
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
+  backToTop.addEventListener("click", () => {
+    window.scrollTo({
+      top: 0,
+      behavior: reduceMotion ? "auto" : "smooth"
+    });
   });
-});
+}
 
 // AUTOMATIC CURRENT YEAR
 const year = document.querySelector("#year");
