@@ -951,3 +951,13 @@ h1, h2, h3, h4, p, li, strong {
     justify-content: center;
   }
 }
+
+.contact-bottom a {
+  color: #66d9ff;
+  text-decoration: none;
+  transition: .3s;
+}
+
+.contact-bottom a:hover {
+  color: #a18cff;
+}
